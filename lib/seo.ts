@@ -3,23 +3,25 @@ import { BUSINESS } from "./farmstay";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://aishwaryamfarmstay.in";
+  "https://www.aishwaryamfarmstay.com";
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/hero-farmhouse.jpg",
-  width: 1344,
-  height: 756,
+  url: "/images/hero-farmhouse-aerial.jpg",
+  width: 1280,
+  height: 959,
   type: "image/jpeg",
-  alt: "Aishwaryam Farmstay in Coimbatore surrounded by lush greenery and private swimming pool",
+  alt: "Aerial view of Aishwaryam Farmstay in Coimbatore surrounded by lush green farms, hills, and private swimming pool",
 } as const;
 
 export const SITE_KEYWORDS = [
   "Aishwaryam Farmstay",
+  "Aishwaryam Farm Stay",
   "Aishwaryam Farmstay Coimbatore",
-  "farmstay in Coimbatore",
+  "farmstay in Semmedu Coimbatore",
   "farmhouse in Coimbatore",
   "private pool farmhouse Coimbatore",
   "family farmhouse Coimbatore",
+  "corporate offsite Coimbatore",
   "farmhouse for 15 guests Coimbatore",
   "weekend getaway near Coimbatore",
   "nature stay Coimbatore Tamil Nadu",

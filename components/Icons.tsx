@@ -134,6 +134,42 @@ export function CheckIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+export function ClockIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+export function MailIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  );
+}
+
 export function AmenityIcon({
   id,
   className = "w-6 h-6",
@@ -153,6 +189,16 @@ export function AmenityIcon({
   };
 
   switch (id) {
+    case "rooms":
+      return (
+        <svg {...props}>
+          <path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5" />
+          <path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+          <path d="M2 15h20" />
+          <path d="M7 11V8" />
+          <path d="M17 11V8" />
+        </svg>
+      );
     case "pool":
       return (
         <svg {...props}>
@@ -181,6 +227,15 @@ export function AmenityIcon({
           <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
         </svg>
       );
+    case "games":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 0 0 18" />
+          <path d="M3.6 9h16.8" />
+          <path d="M3.6 15h16.8" />
+        </svg>
+      );
     case "parking":
       return (
         <svg {...props}>
@@ -188,31 +243,11 @@ export function AmenityIcon({
           <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
         </svg>
       );
-    case "family":
+    case "security":
       return (
         <svg {...props}>
-          <circle cx="9" cy="7" r="3" />
-          <circle cx="17" cy="9" r="2.5" />
-          <path d="M3 20v-1a5 5 0 0 1 10 0v1" />
-          <path d="M14 20v-1a4 4 0 0 1 7 0v1" />
-        </svg>
-      );
-    case "pet":
-      return (
-        <svg {...props}>
-          <circle cx="11" cy="5" r="1.8" />
-          <circle cx="16.5" cy="7.5" r="1.8" />
-          <circle cx="5.5" cy="7.5" r="1.8" />
-          <circle cx="7.5" cy="12" r="1.5" />
-          <path d="M12 12c-3 0-5 2.5-5 5 0 1.7 1.3 3 3 3h4c1.7 0 3-1.3 3-3 0-2.5-2-5-5-5Z" />
-        </svg>
-      );
-    case "bbq":
-      return (
-        <svg {...props}>
-          <path d="M12 3c1.8 2.5 3.5 4.3 3.5 7a3.5 3.5 0 1 1-7 0c0-1.6.7-3 1.5-4 .3 1.2 1 2 2 2 0-1.8-.3-3.5 0-5Z" />
-          <path d="M5 18l14 3" />
-          <path d="M19 18L5 21" />
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+          <path d="m9 12 2 2 4-4" />
         </svg>
       );
     case "nature":

@@ -18,9 +18,9 @@ const inter = Inter({
 });
 
 const defaultTitle =
-  "Aishwaryam Farmstay | Peaceful Nature Retreat in Coimbatore";
+  "Aishwaryam Farmstay | Resort Luxury in Nature, Coimbatore";
 const defaultDescription =
-  "Tired of city noise? Come feel nature again at Aishwaryam Farmstay, Coimbatore. Peaceful, family-friendly farmstay with private swimming pool, big lawn, and group stays starting from ₹15,000 for up to 15 guests.";
+  "Tired of city noise? Come feel nature again at Aishwaryam Farmstay in Semmedu, Coimbatore. Private swimming pool, vast green lawns, outdoor dining, and stays from ₹15,000 (Sun–Thu), ₹20,000 (Fri), and ₹25,000 (Sat).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

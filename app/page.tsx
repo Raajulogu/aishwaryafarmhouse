@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { GallerySection } from "@/components/GallerySection";
+import { RoomsSection } from "@/components/RoomsSection";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Reveal } from "@/components/Reveal";
 import {
   AmenityIcon,
-  CheckIcon,
+  ClockIcon,
   InstagramIcon,
   LeafLogoIcon,
+  MailIcon,
   MapPinIcon,
   PhoneIcon,
   StarIcon,
@@ -18,8 +20,11 @@ import {
   ABOUT_STATS,
   AMENITIES,
   BUSINESS,
+  HOUSE_GUIDELINES,
+  IDEAL_FOR,
+  MEAL_PACKAGES,
   NAV_LINKS,
-  ROOM_OPTIONS,
+  TARIFF_TIERS,
   TESTIMONIALS,
   getGeneralWhatsAppUrl,
   getRoomWhatsAppUrl,
@@ -28,9 +33,9 @@ import { SITE_URL, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title:
-    "Aishwaryam Farmstay, Coimbatore | Peaceful Nature Farmstay & Private Pool",
+    "Aishwaryam Farmstay, Coimbatore | Resort Luxury in Nature & Private Pool",
   description:
-    "Tired of city noise? Come feel nature again at Aishwaryam Farmstay in Coimbatore, Tamil Nadu. Family-friendly private pool farmhouse, big lawn, cottages & group stays starting from ₹15,000 for up to 15 guests.",
+    "Tired of city noise? Come feel nature again at Aishwaryam Farmstay in Semmedu, Coimbatore. Private swimming pool, vast green lawns, outdoor dining & stays from ₹15,000 (Sun–Thu), ₹20,000 (Fri), and ₹25,000 (Sat).",
   path: "/",
   absoluteTitle: true,
 });
@@ -40,17 +45,24 @@ const lodgingJsonLd = {
   "@type": "LodgingBusiness",
   name: BUSINESS.name,
   description:
-    "Peaceful, family-friendly farmstay in Coimbatore with private swimming pool, big green lawn, and stays for up to 15 guests.",
+    "Resort luxury in nature at Semmedu, Coimbatore. Private swimming pool, vast green lawns, outdoor dining, and stays for up to 15 guests.",
   url: SITE_URL,
-  image: `${SITE_URL}/images/hero-farmhouse.jpg`,
+  image: `${SITE_URL}/images/hero-farmhouse-aerial.jpg`,
   telephone: BUSINESS.primaryPhoneDisplay,
-  priceRange: "₹3,500 - ₹15,000+",
+  priceRange: "₹15,000 - ₹25,000",
+  checkinTime: "13:00",
+  checkoutTime: "11:00",
+  petsAllowed: false,
   address: {
     "@type": "PostalAddress",
+    streetAddress: "303/3, Kulatheri, Muttathuvayal, Semmedu",
     addressLocality: "Coimbatore",
     addressRegion: "Tamil Nadu",
+    postalCode: "641114",
     addressCountry: "IN",
   },
+  hasMap: BUSINESS.googleMapsUrl,
+  email: BUSINESS.email,
   sameAs: [BUSINESS.instagramUrl],
   amenityFeature: AMENITIES.map((item) => ({
     "@type": "LocationFeatureSpecification",
@@ -84,8 +96,8 @@ export default function HomePage() {
           {/* Background Photo with Slow Zoom */}
           <div className="absolute inset-0">
             <Image
-              src="/images/hero-farmhouse.jpg"
-              alt="Aishwaryam Farmstay in Coimbatore surrounded by lush greenery and private swimming pool"
+              src="/images/hero-farmhouse-aerial.jpg"
+              alt="Aerial view of Aishwaryam Farmstay in Coimbatore surrounded by green farmland, Western Ghats hills, and private swimming pool"
               fill
               priority
               sizes="100vw"
@@ -173,8 +185,8 @@ export default function HomePage() {
                 <div className="relative">
                   <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-xl border border-[#1E3A2B]/10">
                     <Image
-                      src="/images/about-veranda.jpg"
-                      alt="Shaded wooden veranda at Aishwaryam Farmstay in Coimbatore"
+                      src="/images/palm-walkway-day.jpg"
+                      alt="Palm-lined stone garden walkway at Aishwaryam Farmstay in Coimbatore"
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
@@ -184,8 +196,8 @@ export default function HomePage() {
                   {/* Secondary Inset Frame */}
                   <div className="hidden sm:block absolute -bottom-6 -right-4 md:-right-6 w-48 md:w-56 aspect-[4/3] overflow-hidden rounded-2xl border-4 border-[#F5EEDD] shadow-2xl">
                     <Image
-                      src="/images/gallery-pool.jpg"
-                      alt="Private swimming pool surrounded by tropical palms"
+                      src="/images/pool-lawn-aerial.jpg"
+                      alt="Private swimming pool and manicured green lawn at Aishwaryam Farmstay"
                       fill
                       sizes="240px"
                       className="object-cover"
@@ -208,17 +220,29 @@ export default function HomePage() {
                   A Farmhouse That Feels Like Home
                 </h2>
                 <p className="mt-5 text-base sm:text-lg text-[#52665A] leading-relaxed">
-                  Escape from city noise, breathe fresh air, and spend unhurried
-                  time with family in a calm, green farmstay near Coimbatore.
-                  Designed for genuine warmth and privacy, our estate is perfect
-                  for family getaways, friends trips, birthdays &amp; small
-                  celebrations.
+                  Experience the perfect blend of luxury, comfort, and nature.
+                  Aishwaryam Farm Stay is your private escape into serene
+                  surroundings, modern amenities, and authentic farm life near
+                  Coimbatore.
                 </p>
-                <p className="mt-4 text-base text-[#52665A] leading-relaxed">
-                  Wake up to birdsong beneath coconut palms, lounge beside your
-                  private swimming pool, and gather under warm string lights
-                  around an evening campfire.
-                </p>
+                <blockquote className="mt-4 border-l-2 border-[#D9B36A] pl-4 font-serif italic text-lg text-[#1E3A2B]">
+                  &ldquo;{BUSINESS.quote}&rdquo;
+                </blockquote>
+
+                {/* Ideal For Chips */}
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C47A3A] mr-1">
+                    Ideal For:
+                  </span>
+                  {IDEAL_FOR.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full bg-[#FAF6EC] border border-[#1E3A2B]/15 px-3.5 py-1 text-xs font-medium text-[#1E3A2B]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
 
                 {/* Stats Grid */}
                 <div className="mt-9 grid grid-cols-2 gap-4 sm:gap-5">
@@ -244,122 +268,8 @@ export default function HomePage() {
         {/* 3. GALLERY SECTION (with Lightbox) */}
         <GallerySection />
 
-        {/* 4. ROOMS / STAY OPTIONS */}
-        <section id="rooms" className="py-20 sm:py-28 bg-[#F5EEDD]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="text-center max-w-2xl mx-auto mb-14">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C47A3A] mb-3">
-                  Stay Options
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1E3A2B] leading-tight">
-                  Choose Your Peaceful Stay
-                </h2>
-                <p className="mt-3 text-[#52665A] text-base sm:text-lg">
-                  Select a room or book the full farmhouse for your group. Click
-                  below to message us directly on WhatsApp with your stay choice.
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
-              {ROOM_OPTIONS.map((room, index) => (
-                <Reveal key={room.id} delayMs={index * 90} className="h-full">
-                  <article
-                    className={`group flex flex-col h-full overflow-hidden rounded-3xl bg-[#FAF6EC] border transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
-                      room.featured
-                        ? "border-[#D9B36A] shadow-lg ring-1 ring-[#D9B36A]/40"
-                        : "border-[#1E3A2B]/12 shadow-sm"
-                    }`}
-                  >
-                    {/* Room Image */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#1E3A2B]/10">
-                      <Image
-                        src={room.image}
-                        alt={room.imageAlt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#14281D]/50 via-transparent to-transparent" />
-                      <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                        <span
-                          className={`rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
-                            room.featured
-                              ? "bg-[#D9B36A] text-[#14281D]"
-                              : "bg-[#1E3A2B]/85 text-[#F5EEDD] backdrop-blur-sm"
-                          }`}
-                        >
-                          {room.badge}
-                        </span>
-                      </div>
-                      <span className="absolute bottom-3 left-3.5 rounded-full bg-[#FAF6EC]/92 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-[#1E3A2B]">
-                        {room.sleeps}
-                      </span>
-                    </div>
-
-                    {/* Room Details */}
-                    <div className="flex flex-1 flex-col p-6 sm:p-7">
-                      <h3 className="font-serif text-2xl font-semibold text-[#1E3A2B]">
-                        {room.name}
-                      </h3>
-                      <p className="mt-2 text-sm text-[#52665A] leading-relaxed">
-                        {room.description}
-                      </p>
-
-                      {/* Features List */}
-                      <ul className="mt-5 space-y-2.5 flex-1">
-                        {room.features.map((feature) => (
-                          <li
-                            key={feature}
-                            className="flex items-start gap-2.5 text-sm text-[#1E3A2B]/90"
-                          >
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1E3A2B]/10 text-[#C47A3A]">
-                              <CheckIcon className="w-3.5 h-3.5" />
-                            </span>
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Price & WhatsApp Booking Button */}
-                      <div className="mt-6 pt-5 border-t border-[#1E3A2B]/10">
-                        <div className="flex items-baseline gap-1.5 mb-4">
-                          <span className="font-serif text-2xl font-semibold text-[#1E3A2B]">
-                            {room.priceLabel}
-                          </span>
-                          <span className="text-xs text-[#52665A]">
-                            {room.priceSubtext}
-                          </span>
-                        </div>
-
-                        <a
-                          href={getRoomWhatsAppUrl(room.name)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] ${
-                            room.featured
-                              ? "bg-[#1E3A2B] hover:bg-[#C47A3A] text-[#F5EEDD] shadow-md"
-                              : "bg-[#1E3A2B] hover:bg-[#14281D] text-[#F5EEDD]"
-                          }`}
-                        >
-                          <WhatsAppIcon className="w-4 h-4 text-[#D9B36A]" />
-                          <span>Book This Room</span>
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-
-            <p className="mt-6 text-center text-xs text-[#52665A]">
-              *Indicative individual room rates shown for demo. Tap &ldquo;Book
-              This Room&rdquo; to confirm exact dates &amp; availability directly
-              on WhatsApp.
-            </p>
-          </div>
-        </section>
+        {/* 4. ROOMS / STAY OPTIONS (with Booking-style Photo Slider) */}
+        <RoomsSection />
 
         {/* 5. AMENITIES SECTION */}
         <section id="amenities" className="py-20 sm:py-28 bg-[#FAF6EC]">
@@ -399,11 +309,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. PRICING / PACKAGE SECTION */}
+        {/* 6. PRICING / ROOM TARIFF & GUIDELINES SECTION */}
         <section id="pricing" className="py-16 sm:py-24 bg-[#F5EEDD]">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="relative overflow-hidden rounded-[2rem] bg-[#1E3A2B] text-[#F5EEDD] p-8 sm:p-12 lg:p-14 shadow-2xl border border-[#D9B36A]/35">
+              <div className="relative overflow-hidden rounded-[2rem] bg-[#1E3A2B] text-[#F5EEDD] p-7 sm:p-11 lg:p-14 shadow-2xl border border-[#D9B36A]/35">
                 {/* Soft decorative glow */}
                 <div
                   aria-hidden="true"
@@ -414,42 +324,140 @@ export default function HomePage() {
                   className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#C47A3A]/20 blur-3xl"
                 />
 
-                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                  <div className="max-w-xl">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#D9B36A]/15 border border-[#D9B36A]/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B36A]">
-                      Full Estate Package
-                    </span>
-                    <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-semibold text-[#F5EEDD] leading-snug">
-                      Group Package &ndash; {BUSINESS.groupPriceDisplay} for up
-                      to 15 members
-                    </h2>
-                    <p className="mt-2 text-base sm:text-lg font-medium text-[#D9B36A]">
-                      {BUSINESS.groupPriceCaption}
-                    </p>
-                    <p className="mt-3 text-sm sm:text-base text-[#F5EEDD]/85 leading-relaxed">
-                      Call / WhatsApp for custom dates, weekends &amp; events.
-                      Includes private access to the swimming pool, lush lawn,
-                      and farmhouse spaces.
-                    </p>
+                <div className="relative z-10 space-y-9">
+                  {/* Top Header + Check-In/Out */}
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div className="max-w-2xl">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-[#D9B36A]/15 border border-[#D9B36A]/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B36A]">
+                        Official Room Tariff
+                      </span>
+                      <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-semibold text-[#F5EEDD] leading-snug">
+                        Starting from {BUSINESS.groupPriceDisplay} / up to 15
+                        guests
+                      </h2>
+                      <p className="mt-2 text-sm sm:text-base text-[#F5EEDD]/85 leading-relaxed">
+                        {BUSINESS.experienceNote} Call or WhatsApp for custom
+                        dates, corporate offsites, private celebrations &amp;
+                        event bookings.
+                      </p>
+                    </div>
+
+                    {/* Check-in & Check-out Pill */}
+                    <div className="inline-flex items-center gap-4 rounded-2xl bg-[#14281D]/80 border border-[#D9B36A]/35 px-5 py-3.5 shrink-0">
+                      <ClockIcon className="w-5 h-5 text-[#D9B36A] shrink-0" />
+                      <div className="flex items-center gap-4 text-xs sm:text-sm">
+                        <div>
+                          <span className="block text-[10px] uppercase tracking-[0.18em] text-[#D9B36A]">
+                            Check In
+                          </span>
+                          <span className="font-semibold text-[#F5EEDD]">
+                            {BUSINESS.checkInTime}
+                          </span>
+                        </div>
+                        <span className="h-7 w-px bg-[#F5EEDD]/15" />
+                        <div>
+                          <span className="block text-[10px] uppercase tracking-[0.18em] text-[#D9B36A]">
+                            Check Out
+                          </span>
+                          <span className="font-semibold text-[#F5EEDD]">
+                            {BUSINESS.checkOutTime}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                    <a
-                      href={getRoomWhatsAppUrl("Group Package (Up to 15 Guests)")}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D9B36A] hover:bg-[#C47A3A] text-[#14281D] hover:text-[#F5EEDD] px-7 py-4 text-sm sm:text-base font-semibold shadow-lg transition-all duration-300"
-                    >
-                      <WhatsAppIcon className="w-5 h-5" />
-                      <span>Check Availability on WhatsApp</span>
-                    </a>
-                    <a
-                      href={BUSINESS.primaryPhoneHref}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F5EEDD]/30 hover:border-[#D9B36A] px-6 py-3 text-sm font-medium text-[#F5EEDD] transition-colors"
-                    >
-                      <PhoneIcon className="w-4 h-4 text-[#D9B36A]" />
-                      <span>Call {BUSINESS.primaryPhoneDisplay}</span>
-                    </a>
+                  {/* 3 Tariff Tier Cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                    {TARIFF_TIERS.map((tier) => (
+                      <div
+                        key={tier.id}
+                        className={`rounded-2xl p-5 sm:p-6 border transition-colors ${
+                          tier.highlight
+                            ? "bg-[#14281D] border-[#D9B36A] shadow-lg"
+                            : "bg-[#14281D]/60 border-[#F5EEDD]/15"
+                        }`}
+                      >
+                        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9B36A]">
+                          {tier.days}
+                        </div>
+                        <div className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#F5EEDD]">
+                          {tier.price}
+                        </div>
+                        <div className="mt-1.5 text-xs text-[#F5EEDD]/75">
+                          {tier.note}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Optional Meal Packages + House Guidelines */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2 border-t border-[#F5EEDD]/12">
+                    <div className="lg:col-span-5 space-y-3">
+                      <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B36A]">
+                        Optional Farmstay Meal Packages
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                        {MEAL_PACKAGES.map((meal) => (
+                          <div
+                            key={meal.id}
+                            className="flex items-center justify-between rounded-xl bg-[#14281D]/65 border border-[#F5EEDD]/12 px-4 py-3"
+                          >
+                            <span className="text-sm font-medium text-[#F5EEDD]">
+                              {meal.label}
+                            </span>
+                            <span className="text-sm font-semibold text-[#D9B36A]">
+                              {meal.price}{" "}
+                              <span className="text-[11px] font-normal text-[#F5EEDD]/70">
+                                / {meal.unit}
+                              </span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-7 space-y-3">
+                      <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B36A]">
+                        Stay Guidelines
+                      </h3>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs text-[#F5EEDD]/80">
+                        {HOUSE_GUIDELINES.map((rule) => (
+                          <li key={rule} className="flex items-start gap-2">
+                            <span className="mt-1 h-1.5 w-1.5 rounded-full bg-[#D9B36A] shrink-0" />
+                            <span>{rule}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Bottom CTAs */}
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 border-t border-[#F5EEDD]/12">
+                    <p className="text-xs sm:text-sm text-[#F5EEDD]/75">
+                      For reservations &amp; custom dates, message us directly
+                      on WhatsApp.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                      <a
+                        href={getRoomWhatsAppUrl(
+                          "Group Package (Up to 15 Guests)"
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D9B36A] hover:bg-[#C47A3A] text-[#14281D] hover:text-[#F5EEDD] px-7 py-3.5 text-sm sm:text-base font-semibold shadow-lg transition-all duration-300"
+                      >
+                        <WhatsAppIcon className="w-5 h-5" />
+                        <span>Check Availability on WhatsApp</span>
+                      </a>
+                      <a
+                        href={BUSINESS.primaryPhoneHref}
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F5EEDD]/30 hover:border-[#D9B36A] px-6 py-3.5 text-sm font-medium text-[#F5EEDD] transition-colors"
+                      >
+                        <PhoneIcon className="w-4 h-4 text-[#D9B36A]" />
+                        <span>Call {BUSINESS.primaryPhoneDisplay}</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -522,118 +530,41 @@ export default function HomePage() {
             </Reveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              {/* Map Placeholder for Coimbatore */}
+              {/* Live Google Maps Embed + Direct Pin Link */}
               <Reveal className="lg:col-span-7">
-                <div className="relative h-full min-h-[340px] sm:min-h-[400px] overflow-hidden rounded-3xl bg-[#E9DFC8] border border-[#1E3A2B]/15 shadow-sm flex flex-col justify-between p-6 sm:p-8">
-                  {/* Stylized Topographic Coimbatore Map Backdrop */}
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 800 500"
-                    className="absolute inset-0 h-full w-full object-cover opacity-55"
-                    preserveAspectRatio="xMidYMid slice"
-                  >
-                    <defs>
-                      <pattern
-                        id="grid"
-                        width="40"
-                        height="40"
-                        patternUnits="userSpaceOnUse"
-                      >
-                        <path
-                          d="M 40 0 L 0 0 0 40"
-                          fill="none"
-                          stroke="#1E3A2B"
-                          strokeOpacity="0.08"
-                          strokeWidth="1"
-                        />
-                      </pattern>
-                    </defs>
-                    <rect width="800" height="500" fill="url(#grid)" />
-                    <path
-                      d="M-20 120 Q 180 70, 360 150 T 820 110"
-                      fill="none"
-                      stroke="#1E3A2B"
-                      strokeOpacity="0.16"
-                      strokeWidth="3"
-                    />
-                    <path
-                      d="M-20 260 Q 220 310, 440 230 T 820 290"
-                      fill="none"
-                      stroke="#C47A3A"
-                      strokeOpacity="0.28"
-                      strokeWidth="3.5"
-                      strokeDasharray="8 8"
-                    />
-                    <path
-                      d="M150 -10 Q 210 180, 170 510"
-                      fill="none"
-                      stroke="#1E3A2B"
-                      strokeOpacity="0.14"
-                      strokeWidth="2.5"
-                    />
-                    <path
-                      d="M520 -10 Q 470 220, 560 510"
-                      fill="none"
-                      stroke="#1E3A2B"
-                      strokeOpacity="0.14"
-                      strokeWidth="2.5"
-                    />
-                    <circle
-                      cx="410"
-                      cy="240"
-                      r="95"
-                      fill="#1E3A2B"
-                      fillOpacity="0.06"
-                    />
-                    <circle
-                      cx="410"
-                      cy="240"
-                      r="45"
-                      fill="#C47A3A"
-                      fillOpacity="0.12"
-                    />
-                  </svg>
-
-                  {/* Top Map Badge */}
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#FAF6EC]/95 border border-[#1E3A2B]/15 px-4 py-1.5 text-xs font-semibold text-[#1E3A2B] shadow-xs">
+                <div className="relative h-full min-h-[380px] sm:min-h-[440px] overflow-hidden rounded-3xl bg-[#E9DFC8] border border-[#1E3A2B]/15 shadow-sm flex flex-col justify-between">
+                  {/* Top Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#FAF6EC] border-b border-[#1E3A2B]/10">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#1E3A2B]">
                       <MapPinIcon className="w-4 h-4 text-[#C47A3A]" />
-                      <span>Coimbatore Map Embed Placeholder</span>
-                    </span>
-                    <span className="rounded-full bg-[#1E3A2B] px-3 py-1 text-[11px] font-medium text-[#D9B36A]">
-                      Tamil Nadu
-                    </span>
-                  </div>
-
-                  {/* Center Pin */}
-                  <div className="relative z-10 my-auto flex flex-col items-center text-center py-6">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#1E3A2B] text-[#D9B36A] shadow-xl ring-4 ring-[#FAF6EC]">
-                      <MapPinIcon className="w-7 h-7" />
-                    </div>
-                    <div className="mt-3 rounded-2xl bg-[#FAF6EC]/95 backdrop-blur-sm border border-[#1E3A2B]/15 px-5 py-3 shadow-md">
-                      <p className="font-serif text-lg font-semibold text-[#1E3A2B]">
-                        {BUSINESS.name}
-                      </p>
-                      <p className="text-xs sm:text-sm text-[#52665A]">
-                        {BUSINESS.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Bottom Map Actions */}
-                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <span className="text-xs text-[#1E3A2B]/75 font-medium">
-                      Exact Google Pin shared on booking confirmation
+                      <span>Semmedu, Coimbatore &ndash; 641114</span>
                     </span>
                     <a
-                      href="https://maps.google.com/?q=Coimbatore,Tamil+Nadu"
+                      href={BUSINESS.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#1E3A2B] hover:bg-[#14281D] text-[#F5EEDD] px-4 py-2 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#1E3A2B] hover:bg-[#C47A3A] text-[#F5EEDD] px-3.5 py-1.5 text-xs font-semibold transition-colors"
                     >
-                      <span>View Coimbatore on Maps</span>
+                      <span>Open in Google Maps</span>
                       <span aria-hidden="true">&rarr;</span>
                     </a>
+                  </div>
+
+                  {/* Google Maps Iframe */}
+                  <div className="relative flex-1 min-h-[300px] w-full bg-[#E9DFC8]">
+                    <iframe
+                      title="Aishwaryam Farmstay Location Map"
+                      src={BUSINESS.googleMapsEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="absolute inset-0 h-full w-full border-0"
+                      allowFullScreen
+                    />
+                  </div>
+
+                  {/* Bottom Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-[#FAF6EC] border-t border-[#1E3A2B]/10 text-xs text-[#52665A]">
+                    <span>{BUSINESS.fullAddress}</span>
                   </div>
                 </div>
               </Reveal>
@@ -649,8 +580,8 @@ export default function HomePage() {
                       <p className="mt-1.5 font-serif text-xl font-semibold text-[#1E3A2B]">
                         {BUSINESS.name}
                       </p>
-                      <p className="text-sm sm:text-base text-[#52665A]">
-                        {BUSINESS.location}
+                      <p className="mt-1 text-sm sm:text-base text-[#52665A] leading-relaxed">
+                        {BUSINESS.fullAddress}
                       </p>
                     </div>
 
@@ -681,6 +612,16 @@ export default function HomePage() {
                           <PhoneIcon className="w-4 h-4 text-[#C47A3A]" />
                           <span className="font-semibold text-[#1E3A2B]">
                             {BUSINESS.secondaryPhoneDisplay}
+                          </span>
+                        </a>
+
+                        <a
+                          href={`mailto:${BUSINESS.email}`}
+                          className="flex items-center gap-3 rounded-2xl bg-[#F5EEDD] border border-[#1E3A2B]/10 px-4 py-3 hover:border-[#C47A3A] transition-colors"
+                        >
+                          <MailIcon className="w-4 h-4 text-[#C47A3A] shrink-0" />
+                          <span className="text-sm font-medium text-[#1E3A2B] truncate">
+                            {BUSINESS.email}
                           </span>
                         </a>
                       </div>
