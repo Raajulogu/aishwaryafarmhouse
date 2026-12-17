@@ -13,6 +13,7 @@ export const BUSINESS = {
     "https://maps.google.com/maps?q=Aishwaryam+Farm+Stay+303%2F3+Kulatheri+Muttathuvayal+Semmedu+Tamil+Nadu+641114&t=&z=14&ie=UTF8&iwloc=&output=embed",
   email: "aishwaryamfarmstay@gmail.com",
   websiteDisplay: "www.aishwaryamfarmstay.com",
+  vibe: "Peaceful • Family-Friendly Stay • Nature",
   instagramHandle: "@aishwaryamfarmstay",
   instagramUrl: "https://www.instagram.com/aishwaryamfarmstay",
   primaryPhoneDisplay: "+91 96264 39777",
