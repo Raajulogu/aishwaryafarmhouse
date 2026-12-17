@@ -5,6 +5,14 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
   "https://www.aishwaryamfarmstay.com";
 
+export const HOME_OG_IMAGE = {
+  url: "/images/og-home.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Aishwaryam Farmstay in Semmedu, Coimbatore — Resort Luxury in Nature, stays starting ₹15,000",
+} as const;
+
 export const DEFAULT_OG_IMAGE = {
   url: "/images/hero-farmhouse-aerial.jpg",
   width: 1280,

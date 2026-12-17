@@ -1,12 +1,21 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { BUSINESS, NAV_LINKS, getGeneralWhatsAppUrl } from "@/lib/farmstay";
 import { LeafLogoIcon, WhatsAppIcon } from "./Icons";
 
-export function Navbar() {
+export function Navbar({
+  homeLinksPrefix = "",
+  solid = false,
+}: {
+  homeLinksPrefix?: string;
+  solid?: boolean;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isSolid = solid || scrolled || mobileOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -18,7 +27,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-        scrolled || mobileOpen
+        isSolid
           ? "bg-[#F5EEDD]/95 backdrop-blur-md border-b border-[#1E3A2B]/10 shadow-sm"
           : "bg-gradient-to-b from-[#14281D]/75 via-[#14281D]/35 to-transparent"
       }`}
@@ -26,8 +35,8 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-20 items-center justify-between gap-4">
           {/* Brand Logo */}
-          <a
-            href="#home"
+          <Link
+            href={homeLinksPrefix ? "/" : "#home"}
             className="flex items-center gap-2.5 group focus:outline-none"
             onClick={() => setMobileOpen(false)}
           >
@@ -37,22 +46,20 @@ export function Navbar() {
             <div className="flex flex-col leading-none">
               <span
                 className={`font-serif text-xl sm:text-2xl font-semibold tracking-tight transition-colors ${
-                  scrolled || mobileOpen ? "text-[#1E3A2B]" : "text-[#F5EEDD]"
+                  isSolid ? "text-[#1E3A2B]" : "text-[#F5EEDD]"
                 }`}
               >
                 {BUSINESS.shortName}
               </span>
               <span
                 className={`text-[10px] uppercase tracking-[0.22em] font-medium transition-colors ${
-                  scrolled || mobileOpen
-                    ? "text-[#C47A3A]"
-                    : "text-[#D9B36A]"
+                  isSolid ? "text-[#C47A3A]" : "text-[#D9B36A]"
                 }`}
               >
                 Farmstay • Coimbatore
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav
@@ -60,17 +67,17 @@ export function Navbar() {
             className="hidden lg:flex items-center gap-7"
           >
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                href={`${homeLinksPrefix}${link.href}`}
                 className={`text-sm font-medium tracking-wide transition-colors duration-200 relative after:absolute after:left-0 after:-bottom-1 after:h-[1.5px] after:w-0 after:bg-[#D9B36A] after:transition-all after:duration-300 hover:after:w-full ${
-                  scrolled
+                  isSolid
                     ? "text-[#1E3A2B]/85 hover:text-[#1E3A2B]"
                     : "text-[#F5EEDD]/90 hover:text-white"
                 }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -92,7 +99,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-label="Toggle navigation menu"
               className={`lg:hidden inline-flex items-center justify-center rounded-full p-2.5 transition-colors ${
-                scrolled || mobileOpen
+                isSolid
                   ? "text-[#1E3A2B] hover:bg-[#1E3A2B]/10"
                   : "text-[#F5EEDD] hover:bg-white/10"
               }`}
@@ -129,14 +136,14 @@ export function Navbar() {
           <div className="lg:hidden pb-5 pt-2 border-t border-[#1E3A2B]/10">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.href}
-                  href={link.href}
+                  href={`${homeLinksPrefix}${link.href}`}
                   onClick={() => setMobileOpen(false)}
                   className="rounded-xl px-3 py-2.5 text-base font-medium text-[#1E3A2B] hover:bg-[#1E3A2B]/8 transition-colors"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <a
                 href={getGeneralWhatsAppUrl()}

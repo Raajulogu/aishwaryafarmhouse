@@ -35,13 +35,16 @@ export const metadata: Metadata = {
   creator: BUSINESS.name,
   publisher: BUSINESS.name,
   category: "Travel & Hospitality",
+  other: {
+    "geo.region": "IN-TN",
+    "geo.placename": "Semmedu, Coimbatore",
+    "geo.position": "10.97;76.74",
+    ICBM: "10.97, 76.74",
+  },
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
-  },
-  alternates: {
-    canonical: "/",
   },
   openGraph: {
     type: "website",

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { GallerySection } from "@/components/GallerySection";
 import { RoomsSection } from "@/components/RoomsSection";
+import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Reveal } from "@/components/Reveal";
 import {
   AmenityIcon,
   ClockIcon,
   InstagramIcon,
-  LeafLogoIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -23,13 +24,12 @@ import {
   HOUSE_GUIDELINES,
   IDEAL_FOR,
   MEAL_PACKAGES,
-  NAV_LINKS,
   TARIFF_TIERS,
   TESTIMONIALS,
   getGeneralWhatsAppUrl,
   getRoomWhatsAppUrl,
 } from "@/lib/farmstay";
-import { SITE_URL, createPageMetadata } from "@/lib/seo";
+import { HOME_OG_IMAGE, SITE_URL, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title:
@@ -38,6 +38,7 @@ export const metadata: Metadata = createPageMetadata({
     "Tired of city noise? Come feel nature again at Aishwaryam Farmstay in Semmedu, Coimbatore. Private swimming pool, vast green lawns, outdoor dining & stays from ₹15,000 (Sun–Thu), ₹20,000 (Fri), and ₹25,000 (Sat).",
   path: "/",
   absoluteTitle: true,
+  image: HOME_OG_IMAGE,
 });
 
 const lodgingJsonLd = {
@@ -47,7 +48,7 @@ const lodgingJsonLd = {
   description:
     "Resort luxury in nature at Semmedu, Coimbatore. Private swimming pool, vast green lawns, outdoor dining, and stays for up to 15 guests.",
   url: SITE_URL,
-  image: `${SITE_URL}/images/hero-farmhouse-aerial.jpg`,
+  image: `${SITE_URL}/images/og-home.jpg`,
   telephone: BUSINESS.primaryPhoneDisplay,
   priceRange: "₹15,000 - ₹25,000",
   checkinTime: "13:00",
@@ -69,11 +70,86 @@ const lodgingJsonLd = {
     name: item.title,
     value: true,
   })),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Aishwaryam Farmstay Room Tariff & Meal Packages",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "Farmhouse Stay (Sunday – Thursday, up to 15 guests)",
+        price: "15000",
+        priceCurrency: "INR",
+      },
+      {
+        "@type": "Offer",
+        name: "Farmhouse Stay (Friday, up to 15 guests)",
+        price: "20000",
+        priceCurrency: "INR",
+      },
+      {
+        "@type": "Offer",
+        name: "Farmhouse Stay (Saturday, up to 15 guests)",
+        price: "25000",
+        priceCurrency: "INR",
+      },
+      {
+        "@type": "Offer",
+        name: "Dinner + Breakfast Meal Package (per guest)",
+        price: "900",
+        priceCurrency: "INR",
+      },
+      {
+        "@type": "Offer",
+        name: "Lunch + Breakfast + Dinner Meal Package (per guest)",
+        price: "1500",
+        priceCurrency: "INR",
+      },
+    ],
+  },
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
     reviewCount: String(TESTIMONIALS.length),
   },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is the tariff for Aishwaryam Farmstay in Coimbatore?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Room tariff starts at ₹15,000 for Sunday to Thursday, ₹20,000 for Friday, and ₹25,000 for Saturday (up to 15 guests). Optional meal packages are available at ₹900 (Dinner + Breakfast) and ₹1,500 (Lunch + Breakfast + Dinner) per guest.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What are the check-in and check-out timings?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Check-in is from 01:00 PM and check-out is until 11:00 AM. Valid Aadhaar ID verification is required at check-in.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Are pets or self-cooking allowed at Aishwaryam Farmstay?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Pets are not allowed and self-cooking inside the property is not permitted. Fresh home-style farmstay meal packages are available on prior order.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Where is Aishwaryam Farmstay located and how do I book?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Aishwaryam Farmstay is located at 303/3, Kulatheri, Muttathuvayal, Semmedu, Coimbatore, Tamil Nadu - 641114. You can check availability and book directly on WhatsApp or by calling +91 96264 39777.",
+      },
+    },
+  ],
 };
 
 export default function HomePage() {
@@ -83,6 +159,12 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(lodgingJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Navbar />
@@ -418,9 +500,17 @@ export default function HomePage() {
                     </div>
 
                     <div className="lg:col-span-7 space-y-3">
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B36A]">
-                        Stay Guidelines
-                      </h3>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B36A]">
+                          Stay Guidelines
+                        </h3>
+                        <Link
+                          href="/terms"
+                          className="text-xs font-medium text-[#D9B36A] hover:text-[#F5EEDD] underline underline-offset-4 transition-colors"
+                        >
+                          Full Terms &amp; Rules &rarr;
+                        </Link>
+                      </div>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs text-[#F5EEDD]/80">
                         {HOUSE_GUIDELINES.map((rule) => (
                           <li key={rule} className="flex items-start gap-2">
@@ -667,94 +757,7 @@ export default function HomePage() {
       </main>
 
       {/* 9. FOOTER */}
-      <footer className="bg-[#14281D] text-[#F5EEDD] border-t border-[#D9B36A]/20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#F5EEDD]/12">
-            {/* Brand */}
-            <div className="md:col-span-5">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1E3A2B] border border-[#D9B36A]/60">
-                  <LeafLogoIcon className="w-5 h-5" />
-                </span>
-                <span className="font-serif text-2xl font-semibold tracking-tight text-[#F5EEDD]">
-                  {BUSINESS.name}
-                </span>
-              </div>
-              <p className="mt-4 max-w-sm text-sm text-[#F5EEDD]/75 leading-relaxed">
-                &ldquo;{BUSINESS.tagline}&rdquo; &mdash; {BUSINESS.vibe}.
-              </p>
-              <div className="mt-5 flex items-center gap-3">
-                <a
-                  href={BUSINESS.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#1E3A2B] hover:bg-[#C47A3A] border border-[#D9B36A]/35 px-4 py-2 text-xs font-medium text-[#F5EEDD] transition-colors"
-                >
-                  <InstagramIcon className="w-4 h-4" />
-                  <span>{BUSINESS.instagramHandle}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="md:col-span-3">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9B36A] mb-4">
-                Quick Links
-              </h3>
-              <ul className="space-y-2.5 text-sm text-[#F5EEDD]/80">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="hover:text-[#D9B36A] transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div className="md:col-span-4">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9B36A] mb-4">
-                Booking &amp; Contact
-              </h3>
-              <ul className="space-y-3 text-sm text-[#F5EEDD]/85">
-                <li className="flex items-start gap-2.5">
-                  <MapPinIcon className="w-4 h-4 text-[#D9B36A] mt-0.5 shrink-0" />
-                  <span>
-                    {BUSINESS.name}, {BUSINESS.location}
-                  </span>
-                </li>
-                <li>
-                  <a
-                    href={BUSINESS.primaryPhoneHref}
-                    className="inline-flex items-center gap-2.5 hover:text-[#D9B36A] transition-colors"
-                  >
-                    <PhoneIcon className="w-4 h-4 text-[#D9B36A] shrink-0" />
-                    <span>{BUSINESS.primaryPhoneDisplay} (Booking)</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={BUSINESS.secondaryPhoneHref}
-                    className="inline-flex items-center gap-2.5 hover:text-[#D9B36A] transition-colors"
-                  >
-                    <PhoneIcon className="w-4 h-4 text-[#D9B36A] shrink-0" />
-                    <span>{BUSINESS.secondaryPhoneDisplay}</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F5EEDD]/65">
-            <p>&copy; {BUSINESS.name} - Coimbatore</p>
-            <p className="text-[#D9B36A]/85">{BUSINESS.agencyCredit}</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       <FloatingActions />
     </div>

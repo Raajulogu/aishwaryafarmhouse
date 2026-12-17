@@ -25,7 +25,7 @@ export const BUSINESS = {
   groupPriceCaption: "Starting from ₹15,000 / up to 15 guests (Sun – Thu)",
   checkInTime: "01:00 PM",
   checkOutTime: "11:00 AM",
-  agencyCredit: "Demo by Lumos Digital Media",
+  agencyCredit: "Crafted by Lumos Digital Media",
 } as const;
 
 export const TARIFF_TIERS = [
@@ -81,6 +81,25 @@ export const HOUSE_GUIDELINES = [
   "No music after 10:00 PM & outside speakers are not allowed",
   "No smoking or alcohol inside rooms or around the swimming pool",
   "Terrace access open until 08:00 PM",
+] as const;
+
+export const ADDITIONAL_STAY_INFO = [
+  "Check-in from 01:00 PM, Check-out until 11:00 AM.",
+  "Drugs are strictly prohibited. Carrying or using any illegal substances on the premises is not allowed.",
+  "Valid government ID (Aadhaar Card) and guest acknowledgement signature are required at check-in.",
+] as const;
+
+export const FULL_STAY_GUIDELINES = [
+  "Check-in and check-out timings must be followed.",
+  "No music after 10:00 PM & outside speakers are not allowed.",
+  "No alcohol or smoking inside the rooms.",
+  "Illegal activities and misconduct are strictly prohibited.",
+  "Any damage to property will be charged accordingly.",
+  "Pets are not allowed.",
+  "Follow swimming pool rules and timings. Food & alcohol are strictly not allowed in or around the pool.",
+  "Terrace usage is allowed until 08:00 PM.",
+  "Cooking is not allowed inside the property.",
+  "Please take care of personal belongings; management is not responsible for loss or damage.",
 ] as const;
 
 export function getGeneralWhatsAppUrl(customMessage?: string): string {
